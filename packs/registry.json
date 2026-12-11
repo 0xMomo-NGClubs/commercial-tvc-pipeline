@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "default_pack": "pack_01",
+  "packs": {
+    "pack_01": {
+      "name": "八幕快剪商业大片（8-Act Fast-Cut Commercial）",
+      "description": "约 18–24s 强节奏商业广告模板：S1 无字悬念钩子 → S2 7帧线性擦除破框 → S3–S5 核心物理动态+6帧极简排版 → S6A/B 无割裂50/50分层舞台+5帧电梯换态 → S7 三栏无缝反滚+4帧动态模糊甩屏 → S8 安全区定版 KV。",
+      "supported_ratios": ["9:16", "16:9"],
+      "default_fps": 50,
+      "dynamic_slots": ["V1_S3", "V2_S4", "V3_S5", "V4_S6A", "V5_S6B"],
+      "still_ratio_pct": 70,
+      "entry_script": "packs/pack_01/render_from_project.py",
+      "schema": "packs/pack_01/project.schema.json",
+      "status": "active"
+    }
+  },
+  "expansion_criteria": {
+    "min_still_and_code_ratio_pct": 50,
+    "allow_long_human_acting": false,
+    "require_deterministic_code_transitions": true,
+    "require_cross_category_mock_lint": true
+  }
+}

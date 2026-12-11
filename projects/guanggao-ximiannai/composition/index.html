@@ -1,0 +1,399 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[{"id": "headline", "type": "string", "label": "S8 主标题", "default": "云感净澈 · 广告洗面奶"}, {"id": "subhead", "type": "string", "label": "S8 英文副标", "default": "CLOUD MICRO-FOAM CLEANSER"}, {"id": "tagline", "type": "string", "label": "S8 底部卖点", "default": "微米绵密云泡 × 净澈水感洗护 · 120G"}, {"id": "bgPrimary", "type": "color", "label": "主背景色", "default": "#A8C0BD"}, {"id": "inkPrimary", "type": "color", "label": "主标题色", "default": "#132928"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>广告洗面奶 · 云感净澈洁面乳 120g (pack_01)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Songti SC'; font-weight: 400; src: local('STSongti-SC-Regular'), local('Songti SC Regular'); }
+      @font-face { font-family: 'Songti SC'; font-weight: 600 800; src: local('STSongti-SC-Bold'), local('Songti SC Bold'); }
+      @font-face { font-family: 'STSong'; font-weight: 400 800; src: local('STSong'); }
+      @font-face { font-family: 'PingFang SC'; font-weight: 400 500; src: local('PingFangSC-Regular'), local('PingFangSC-Medium'); }
+      @font-face { font-family: 'PingFang SC'; font-weight: 600 800; src: local('PingFangSC-Semibold'), local('PingFangSC-Medium'); }
+      @font-face { font-family: 'Hiragino Sans GB'; font-weight: 400 500; src: local('HiraginoSansGB-W3'), local('Hiragino Sans GB W3'); }
+      @font-face { font-family: 'Hiragino Sans GB'; font-weight: 600 800; src: local('HiraginoSansGB-W6'), local('Hiragino Sans GB W6'); }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%;
+        background: var(--bgPrimary, #A8C0BD);
+        font-family: 'Songti SC', 'STSong', serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: var(--bgPrimary, #A8C0BD);
+      }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .overlay-pass { pointer-events: none; z-index: 20; }
+      .full-img, .full-video {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; display: block;
+      }
+
+      /* S1 subtle light reveal */
+      #s1-flash {
+        position: absolute; inset: 0; background: #E9F4F2; pointer-events: none;
+      }
+
+      /* Editorial top typography (S2-S5, safe-zone aware, no cheap pill chrome) */
+      .editorial-top {
+        position: absolute;
+        top: 300px;
+        left: 86px;
+        right: 130px;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+        pointer-events: none;
+      }
+      .editorial-on-light { color: var(--inkPrimary, #132928); }
+      .editorial-on-dark {
+        color: #F5FAF9;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.42);
+      }
+      .ed-eyebrow {
+        margin: 0; font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif; font-size: 20px; font-weight: 600;
+        letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.84;
+      }
+      .ed-title {
+        margin: 0; font-family: 'Songti SC', 'STSong', serif; font-size: 52px; font-weight: 700;
+        letter-spacing: 0.06em; line-height: 1.15;
+      }
+      .ed-sub {
+        margin: 0; font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif; font-size: 24px; font-weight: 500;
+        letter-spacing: 0.08em; opacity: 0.9;
+      }
+
+      /* S6A / S6B seamless 50/50 layered stage (NO harsh white divider line) */
+      .s6-stage { background: #A8C0BD; }
+      .s6-base-wrap { position: absolute; inset: 0; z-index: 2; }
+      .s6-base-img {
+        position: absolute; left: 0; top: 215px;
+        width: 1080px; height: 1920px; object-fit: cover; display: block;
+      }
+      .s6-upper-video {
+        position: absolute; left: 0; top: 0;
+        width: 1080px; height: 794px;
+        object-fit: cover; object-position: center 25%;
+        display: block; z-index: 8;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+      }
+      .s6-feather-mask {
+        position: absolute; left: 0; top: 640px;
+        width: 1080px; height: 180px; z-index: 10; pointer-events: none;
+        background: linear-gradient(180deg, transparent 0%, #A8C0BD55 48%, transparent 100%);
+      }
+      .s6-fg-cutout {
+        position: absolute; left: 50%; bottom: 268px;
+        transform: translateX(-50%); max-height: 1190px; width: auto;
+        z-index: 15; filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.16));
+      }
+      .s6-side-tag {
+        position: absolute; top: 764px; right: 130px;
+        z-index: 22; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+        padding-right: 14px; border-right: 3px solid #287C71;
+      }
+      .s6-tag-en {
+        font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif; font-size: 16px; font-weight: 600;
+        letter-spacing: 0.2em; text-transform: uppercase; color: #1F4240;
+      }
+      .s6-tag-zh {
+        font-family: 'Songti SC', 'STSong', serif; font-size: 32px; font-weight: 700;
+        letter-spacing: 0.12em; color: var(--inkPrimary, #132928);
+      }
+
+      /* S7 feathered 3-column counter-scroll + vertical motion-blur whip */
+      #s7-grid {
+        position: absolute; inset: 0; display: flex; flex-direction: row;
+        background: #A8C0BD;
+      }
+      .s7-col {
+        position: relative; width: 360px; height: 1920px; overflow: hidden;
+        border-right: 1px solid rgba(255, 255, 255, 0.22);
+      }
+      .s7-col:last-child { border-right: none; }
+      .s7-track {
+        position: absolute; top: 0; left: 0; width: 360px; height: 5760px;
+        display: flex; flex-direction: column;
+      }
+      .s7-tile {
+        position: relative; width: 360px; height: 1920px; flex: 0 0 1920px;
+        background-size: 1080px 1920px; background-repeat: no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      }
+      .s7-l { background-image: url("assets/stills/F4L.png"); background-position: 92% 0; }
+      .s7-c { background-image: url("assets/stills/F4C.png"); background-position: 50% 0; }
+      .s7-r { background-image: url("assets/stills/F4R.png"); background-position: 8% 0; }
+      #s7-whip-flash {
+        position: absolute; inset: 0; background: #E9F4F2;
+        opacity: 0; pointer-events: none; z-index: 25;
+      }
+
+      /* S8 Editorial Key Visual (safe-zone verified, never overlaps product cap) */
+      #s8-scene { background: linear-gradient(180deg, #A8C0BD 0%, #96B3AF 100%); }
+      #s8-kv-wrap { position: absolute; inset: 0; }
+      #s8-kv-img {
+        position: absolute; left: 0; top: 0px;
+        width: 1080px; height: 1920px; object-fit: cover; display: block;
+      }
+      #s8-header {
+        position: absolute; top: 212px; left: 86px; right: 130px;
+        display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+      }
+      #s8-title {
+        margin: 0; font-family: 'Songti SC', 'STSong', serif; color: var(--inkPrimary, #132928);
+        font-size: 64px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.15;
+      }
+      #s8-sub {
+        margin: 0; font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif; color: #1F4240;
+        font-size: 22px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+      }
+      #s8-footer {
+        position: absolute; bottom: 265px; left: 86px; right: 130px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+      }
+      #s8-rule { width: 72px; height: 2px; background: #287C71; opacity: 0.9; }
+      #s8-tagline {
+        margin: 0; font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif; color: var(--inkPrimary, #132928);
+        font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="guanggao-ximiannai-v2"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="22.000"
+    >
+      <!-- S1 (0.00s - 1.90s): Hook, ZERO text -->
+      <section id="s1-scene" class="clip" data-start="0.000" data-duration="1.900" data-track-index="0" data-track-kind="graphics">
+        <div id="s1-motion" class="clip">
+          <img class="full-img" src="assets/stills/F1.png" alt="S1 Hook" />
+        </div>
+        <div id="s1-flash"></div>
+      </section>
+
+      <!-- S2 (1.90s - 3.80s): Break-frame reveal with 7-frame linear wipe -->
+      <section id="s2-scene" class="clip" data-start="1.900" data-duration="1.900" data-track-index="0" data-track-kind="graphics">
+        <div id="s2-wipe" class="clip">
+          <div id="s2-motion" class="clip">
+            <img class="full-img" src="assets/stills/F2.png" alt="S2 Break Frame" />
+          </div>
+          
+        <div id="s2-copy" class="editorial-top editorial-on-light">
+          <p class="ed-eyebrow">MICRO-FOAM TEXTURE</p>
+          <h2 class="ed-title">微米云感泡沫</h2>
+          <p class="ed-sub">绵密气孔 · 轻盈如云</p>
+        </div>
+        </div>
+      </section>
+
+      
+      <!-- S3 (3.80s - 5.70s) -->
+      <video
+        id="s3-video"
+        class="clip full-video"
+        src="assets/videos/V1_v2_mute.mp4"
+        playsinline
+        muted
+        data-start="3.800"
+        data-duration="1.900"
+        data-track-index="1"
+      ></video>
+      <section id="s3-overlay" class="clip overlay-pass" data-start="3.800" data-duration="1.900" data-track-index="3" data-track-kind="graphics">
+        
+        <div id="s3-copy" class="editorial-top editorial-on-light">
+          <p class="ed-eyebrow">PURE SPRING SPLASH</p>
+          <h2 class="ed-title">净澈水感激发</h2>
+          <p class="ed-sub">冰透活水 · 瞬时起泡</p>
+        </div>
+      </section>
+      
+      <!-- S4 (5.70s - 7.60s) -->
+      <video
+        id="s4-video"
+        class="clip full-video"
+        src="assets/videos/V_human_foam_v2_mute.mp4"
+        playsinline
+        muted
+        data-start="5.700"
+        data-duration="1.900"
+        data-track-index="1"
+      ></video>
+      <section id="s4-overlay" class="clip overlay-pass" data-start="5.700" data-duration="1.900" data-track-index="3" data-track-kind="graphics">
+        
+        <div id="s4-copy" class="editorial-top editorial-on-light" style="top:130px;">
+          <p class="ed-eyebrow">GENTLE CLOUD LATHER</p>
+          <h2 class="ed-title">绵密上脸 温柔净肤</h2>
+          <p class="ed-sub">亲肤微泡 · 轻柔打圈不拉扯</p>
+        </div>
+      </section>
+      
+      <!-- S5 (7.60s - 9.50s) -->
+      <video
+        id="s5-video"
+        class="clip full-video"
+        src="assets/videos/V_human_rinse_v2_mute.mp4"
+        playsinline
+        muted
+        data-start="7.600"
+        data-duration="1.900"
+        data-track-index="1"
+      ></video>
+      <section id="s5-overlay" class="clip overlay-pass" data-start="7.600" data-duration="1.900" data-track-index="3" data-track-kind="graphics">
+        
+        <div id="s5-copy" class="editorial-top editorial-on-light" style="top:175px;">
+          <p class="ed-eyebrow">EFFORTLESS RINSE</p>
+          <h2 class="ed-title">一冲即净 水润透亮</h2>
+          <p class="ed-sub">清透洗净 · 柔润不紧绷</p>
+        </div>
+      </section>
+
+      
+      <!-- S6A (9.50s - 11.40s) -->
+      <section id="s6a-stage" class="clip s6-stage" data-start="9.500" data-duration="1.900" data-track-index="0" data-track-kind="graphics">
+        <div id="s6a-base-wrap" class="s6-base-wrap">
+          <img class="s6-base-img" src="assets/stills/F3A.png" alt="净澈水感态" />
+        </div>
+        <div class="s6-feather-mask"></div>
+        
+        
+        <div id="s6a-tag" class="s6-side-tag">
+          <span class="s6-tag-en">PURE HYDRATION</span>
+          <span class="s6-tag-zh">净澈水感态</span>
+        </div>
+      </section>
+      <video
+        id="s6a-video"
+        class="clip s6-upper-video"
+        src="assets/videos/V4_v2_mute.mp4"
+        playsinline
+        muted
+        data-start="9.500"
+        data-duration="1.900"
+        data-track-index="2"
+      ></video>
+      
+      <!-- S6B (11.40s - 13.30s) -->
+      <section id="s6b-stage" class="clip s6-stage" data-start="11.400" data-duration="1.900" data-track-index="3" data-track-kind="graphics">
+        <div id="s6b-base-wrap" class="s6-base-wrap">
+          <img class="s6-base-img" src="assets/stills/F3B.png" alt="绵密云泡态" />
+        </div>
+        <div class="s6-feather-mask"></div>
+        
+        
+        <div id="s6b-tag" class="s6-side-tag">
+          <span class="s6-tag-en">CLOUD MICRO-FOAM</span>
+          <span class="s6-tag-zh">绵密云泡态</span>
+        </div>
+      </section>
+      <video
+        id="s6b-video"
+        class="clip s6-upper-video"
+        src="assets/videos/V5_v2_mute.mp4"
+        playsinline
+        muted
+        data-start="11.400"
+        data-duration="1.900"
+        data-track-index="2"
+      ></video>
+
+      <!-- S7 (13.30s - 17.50s): Feathered 3-column counter-scroll + 4-frame whip blur -->
+      <section id="s7-scene" class="clip" data-start="13.300" data-duration="4.200" data-track-index="0" data-track-kind="graphics">
+        <div id="s7-grid">
+          <div class="s7-col"><div id="s7-track-l" class="s7-track"><div class="s7-tile s7-l"></div><div class="s7-tile s7-l"></div><div class="s7-tile s7-l"></div></div></div>
+          <div class="s7-col"><div id="s7-track-c" class="s7-track"><div class="s7-tile s7-c"></div><div class="s7-tile s7-c"></div><div class="s7-tile s7-c"></div></div></div>
+          <div class="s7-col"><div id="s7-track-r" class="s7-track"><div class="s7-tile s7-r"></div><div class="s7-tile s7-r"></div><div class="s7-tile s7-r"></div></div></div>
+        </div>
+        <div id="s7-whip-flash"></div>
+      </section>
+
+      <!-- S8 (17.50s - 22.00s): Editorial Key Visual lockup -->
+      <section id="s8-scene" class="clip" data-start="17.500" data-duration="4.500" data-track-index="3" data-track-kind="graphics">
+        <div id="s8-kv-wrap">
+          <img id="s8-kv-img" src="assets/stills/F5.png" alt="S8 Key Visual" />
+        </div>
+        <header id="s8-header">
+          <h1 id="s8-title" data-var-text="headline">云感净澈 · 广告洗面奶</h1>
+          <p id="s8-sub" data-var-text="subhead">CLOUD MICRO-FOAM CLEANSER</p>
+        </header>
+        <footer id="s8-footer">
+          <div id="s8-rule"></div>
+          <p id="s8-tagline" data-var-text="tagline">微米绵密云泡 × 净澈水感洗护 · 120G</p>
+        </footer>
+      </section>
+
+      <!-- Beat-locked BGM -->
+      <audio
+        id="bgm"
+        src="assets/audio/bgm_22s.wav"
+        data-start="0"
+        data-duration="22.000"
+        data-track-index="4"
+        data-volume="0.95"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // S1: bright reveal + weightless floating push
+      tl.fromTo("#s1-flash", { opacity: 0.85 }, { opacity: 0, duration: 0.24, ease: "power2.out" }, 0.000);
+      tl.fromTo("#s1-motion", { scale: 1.0, y: 14 }, { scale: 1.07, y: -14, duration: 1.900, ease: "sine.inOut" }, 0.000);
+
+      // S1 -> S2: 7-frame (0.28s) linear wipe reveal + settle
+      tl.fromTo("#s2-wipe", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.28, ease: "power2.out" }, 1.900);
+      tl.fromTo("#s2-motion", { scale: 1.12 }, { scale: 1.03, duration: 0.42, ease: "power3.out" }, 1.900);
+      tl.to("#s2-motion", { scale: 1.06, duration: 1.480, ease: "none" }, 2.320);
+
+      // S2-S5: 6-frame editorial typography slides
+      tl.fromTo("#s2-copy", { y: 26, opacity: 0, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.24, ease: "power3.out" }, 1.980);
+      tl.fromTo("#s3-copy", { y: 26, opacity: 0, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.24, ease: "power3.out" }, 3.880);
+      tl.fromTo("#s4-copy", { y: 26, opacity: 0, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.24, ease: "power3.out" }, 5.780);
+      tl.fromTo("#s5-copy", { y: 26, opacity: 0, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: 0.24, ease: "power3.out" }, 7.680);
+
+
+      // S6A -> S6B: 5-frame vertical elevator swap (0.20s @ 50fps)
+      tl.fromTo("#s6a-base-wrap", { y: 0 }, { y: 42, opacity: 0.85, duration: 0.14, ease: "power2.in" }, 11.260);
+      tl.fromTo("#s6b-base-wrap", { y: 96, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.20, ease: "back.out(1.4)" }, 11.400);
+      if (document.querySelector("#s6a-tag")) {
+        tl.fromTo("#s6a-tag", { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 9.560);
+      }
+      if (document.querySelector("#s6b-tag")) {
+        tl.fromTo("#s6b-tag", { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 11.460);
+      }
+
+      // S7: 3-column counter-scroll + 4-frame motion-blur whip into S8
+      tl.fromTo("#s7-track-l", { y: -3840 }, { y: -1920, duration: 3.640, ease: "none" }, 13.300);
+      tl.to("#s7-track-l", { y: -120, duration: 0.560, ease: "power4.in" }, 16.940);
+
+      tl.fromTo("#s7-track-c", { y: 0 }, { y: -1920, duration: 3.640, ease: "none" }, 13.300);
+      tl.to("#s7-track-c", { y: -3720, duration: 0.560, ease: "power4.in" }, 16.940);
+
+      tl.fromTo("#s7-track-r", { y: -3840 }, { y: -1920, duration: 3.640, ease: "none" }, 13.300);
+      tl.to("#s7-track-r", { y: -120, duration: 0.560, ease: "power4.in" }, 16.940);
+
+      tl.fromTo("#s7-grid", { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.16, ease: "power3.in" }, 17.340);
+      tl.fromTo("#s7-whip-flash", { opacity: 0 }, { opacity: 0.78, duration: 0.14, ease: "power2.in" }, 17.360);
+
+      // S8: decisive KV settle + editorial staggered lockup
+      tl.fromTo("#s8-kv-wrap", { scale: 1.07 }, { scale: 1.0, duration: 0.52, ease: "power3.out" }, 17.500);
+      tl.to("#s8-kv-wrap", { scale: 1.02, duration: 3.980, ease: "none" }, 18.020);
+      tl.fromTo("#s8-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 17.640);
+      tl.fromTo("#s8-sub", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }, 17.780);
+      if (document.querySelector("#s8-footer")) {
+        tl.fromTo("#s8-footer", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 17.900);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["guanggao-ximiannai-v2"] = tl;
+    </script>
+  </body>
+</html>

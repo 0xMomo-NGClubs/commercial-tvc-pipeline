@@ -1,0 +1,123 @@
+{
+  "project_id": "guanggao-ximiannai-v2",
+  "pack_id": "pack_01",
+  "brand": "广告洗面奶",
+  "product_name": "云感净澈洁面乳 120g",
+  "category": "美妆护肤 · 洁面乳",
+  "material_profile": "微米泡沫 + 稀液态 + 真人护肤感官",
+  "sku_mode": "single_dual_state",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 50,
+    "duration_sec": 22.0,
+    "safe_zone": {
+      "top_pct": 15,
+      "bottom_pct": 20,
+      "left_pct": 8,
+      "right_pct": 12
+    }
+  },
+  "palette": {
+    "bg_primary": "#A8C0BD",
+    "bg_secondary": "#96B3AF",
+    "ink_primary": "#132928",
+    "ink_secondary": "#1F4240",
+    "ink_on_dark": "#F5FAF9",
+    "accent": "#287C71",
+    "flash_tint": "#E9F4F2"
+  },
+  "typography": {
+    "heading_font": "'Songti SC', 'STSong', serif",
+    "sub_font": "'PingFang SC', 'Hiragino Sans GB', sans-serif",
+    "mood": "01 Songti SC · 东方杂志典雅高端护肤"
+  },
+  "timeline": {
+    "bpm": 126,
+    "acts": {
+      "s1": { "start": 0.0, "duration": 1.9 },
+      "s2": { "start": 1.9, "duration": 1.9 },
+      "s3": { "start": 3.8, "duration": 1.9 },
+      "s4": { "start": 5.7, "duration": 1.9 },
+      "s5": { "start": 7.6, "duration": 1.9 },
+      "s6a": { "start": 9.5, "duration": 1.9 },
+      "s6b": { "start": 11.4, "duration": 1.9 },
+      "s7": { "start": 13.3, "duration": 4.2 },
+      "s8": { "start": 17.5, "duration": 4.5 }
+    }
+  },
+  "scenes": {
+    "s6_split_pct": 38,
+    "s6_base_offset_px": 215,
+    "s1": {
+      "still": "assets/stills/F1.png"
+    },
+    "s2": {
+      "still": "assets/stills/F2.png",
+      "eyebrow": "MICRO-FOAM TEXTURE",
+      "title": "微米云感泡沫",
+      "subtitle": "绵密气孔 · 轻盈如云",
+      "text_on_dark": false
+    },
+    "s3": {
+      "video": "assets/videos/V1_v2_mute.mp4",
+      "video_volume": 0.0,
+      "eyebrow": "PURE SPRING SPLASH",
+      "title": "净澈水感激发",
+      "subtitle": "冰透活水 · 瞬时起泡",
+      "text_on_dark": false
+    },
+    "s4": {
+      "video": "assets/videos/V_human_foam_v2_mute.mp4",
+      "video_volume": 0.0,
+      "copy_top_px": 130,
+      "eyebrow": "GENTLE CLOUD LATHER",
+      "title": "绵密上脸 温柔净肤",
+      "subtitle": "亲肤微泡 · 轻柔打圈不拉扯",
+      "text_on_dark": false
+    },
+    "s5": {
+      "video": "assets/videos/V_human_rinse_v2_mute.mp4",
+      "video_volume": 0.0,
+      "copy_top_px": 175,
+      "eyebrow": "EFFORTLESS RINSE",
+      "title": "一冲即净 水润透亮",
+      "subtitle": "清透洗净 · 柔润不紧绷",
+      "text_on_dark": false
+    },
+    "s6a": {
+      "base_still": "assets/stills/F3A.png",
+      "upper_video": "assets/videos/V4_v2_mute.mp4",
+      "video_volume": 0.0,
+      "label": "净澈水感态",
+      "label_en": "PURE HYDRATION"
+    },
+    "s6b": {
+      "base_still": "assets/stills/F3B.png",
+      "upper_video": "assets/videos/V5_v2_mute.mp4",
+      "video_volume": 0.0,
+      "label": "绵密云泡态",
+      "label_en": "CLOUD MICRO-FOAM"
+    },
+    "s7": {
+      "left_still": "assets/stills/F4L.png",
+      "center_still": "assets/stills/F4C.png",
+      "right_still": "assets/stills/F4R.png"
+    },
+    "s8": {
+      "still": "assets/stills/F5.png",
+      "image_offset_y_px": 0,
+      "header_top_px": 212,
+      "footer_bottom_px": 265,
+      "headline": "云感净澈 · 广告洗面奶",
+      "subhead": "CLOUD MICRO-FOAM CLEANSER",
+      "tagline": "微米绵密云泡 × 净澈水感洗护 · 120G"
+    }
+  },
+  "audio": {
+    "bgm_src": "assets/audio/bgm_22s.wav",
+    "bgm_volume": 0.95,
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0
+  }
+}

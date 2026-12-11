@@ -1,0 +1,26 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.tmp
+*.log
+projects/*/composition/node_modules/
+projects/*/composition/.hyperframes/
+projects/*/composition/snapshots/
+projects/*/composition/assets
+projects/*/composition/assets/
+
+# 成片与大体积 raw/中间音频视频产物不入库
+projects/*/output/
+projects/*/assets/videos/*_raw.mp4
+projects/*/assets/videos/*_mute.mp4
+projects/*/assets/audio/*_raw.mp3
+projects/*/assets/audio/*_raw.wav
+projects/*/assets/audio/mix_*.wav
+projects/*/assets/audio/bgm_seed_audio_*.wav
+
+# 保留示例样片可复现所需的静音裁剪素材与相对符号链接
+!projects/guanggao-ximiannai/composition/assets
+!projects/guanggao-ximiannai/assets/videos/*_v2_mute.mp4

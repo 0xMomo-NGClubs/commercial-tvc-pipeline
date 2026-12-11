@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Commercial TVC pack_01 Project Config",
+  "type": "object",
+  "required": ["project_id", "brand", "product_name", "category", "sku_mode", "canvas", "palette", "typography", "timeline", "scenes", "audio"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "pack_id": { "type": "string", "const": "pack_01" },
+    "brand": { "type": "string" },
+    "product_name": { "type": "string" },
+    "category": { "type": "string" },
+    "material_profile": { "type": "string" },
+    "sku_mode": { "type": "string", "enum": ["single_dual_state", "multi_sku"] },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height", "fps", "duration_sec"],
+      "properties": {
+        "width": { "type": "integer", "default": 1080 },
+        "height": { "type": "integer", "default": 1920 },
+        "fps": { "type": "integer", "default": 50 },
+        "duration_sec": { "type": "number", "default": 22.0 },
+        "safe_zone": {
+          "type": "object",
+          "properties": {
+            "top_pct": { "type": "number", "default": 15 },
+            "bottom_pct": { "type": "number", "default": 20 },
+            "left_pct": { "type": "number", "default": 8 },
+            "right_pct": { "type": "number", "default": 12 }
+          }
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": ["bg_primary", "bg_secondary", "ink_primary", "ink_secondary", "accent", "flash_tint"],
+      "properties": {
+        "bg_primary": { "type": "string" },
+        "bg_secondary": { "type": "string" },
+        "ink_primary": { "type": "string" },
+        "ink_secondary": { "type": "string" },
+        "ink_on_dark": { "type": "string", "default": "#F7FAF9" },
+        "accent": { "type": "string" },
+        "flash_tint": { "type": "string" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["heading_font", "sub_font"],
+      "properties": {
+        "heading_font": { "type": "string" },
+        "sub_font": { "type": "string" },
+        "mood": { "type": "string" }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["bpm", "acts"],
+      "properties": {
+        "bpm": { "type": "number" },
+        "acts": {
+          "type": "object",
+          "description": "Exact start/duration per act (s1, s2, s3, s4, s5, s6a, s6b, s7, s8)"
+        }
+      }
+    },
+    "scenes": { "type": "object" },
+    "audio": {
+      "type": "object",
+      "required": ["bgm_src", "bgm_volume"],
+      "properties": {
+        "bgm_src": { "type": "string" },
+        "bgm_volume": { "type": "number", "default": 0.62 },
+        "ducking_db": { "type": "number", "default": -3.5 },
+        "target_lufs": { "type": "number", "default": -14.0 },
+        "true_peak_db": { "type": "number", "default": -1.0 }
+      }
+    }
+  }
+}
