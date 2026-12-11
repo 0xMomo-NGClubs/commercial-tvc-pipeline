@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -544,6 +545,22 @@ def main() -> None:
     cfg = json.loads(proj_path.read_text(encoding="utf-8"))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(render_html(cfg), encoding="utf-8")
+
+    # Ensure relative assets symlink beside index.html when project assets/ exists
+    assets_src = proj_path.parent / "assets"
+    assets_link = out_path.parent / "assets"
+    if assets_src.is_dir() and not assets_link.exists() and not assets_link.is_symlink():
+        rel_target = os.path.relpath(assets_src, out_path.parent)
+        try:
+            assets_link.symlink_to(rel_target, target_is_directory=True)
+            print(f"OK: linked assets -> {rel_target}")
+        except OSError as exc:
+            print(
+                f"WARN: could not create symlink {assets_link} -> {rel_target} ({exc}); "
+                f"please copy or link {assets_src} to {assets_link}",
+                file=sys.stderr,
+            )
+
     print(f"OK: generated data-driven composition -> {out_path} (project={cfg['project_id']}, pack={cfg.get('pack_id', 'pack_01')})")
 
 
